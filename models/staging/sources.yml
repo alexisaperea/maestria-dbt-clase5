@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: raw
+    database: maestria_ia
+    schema: main
+    tables:
+      - name: _pokeapi_maestria
+      - name: repositories

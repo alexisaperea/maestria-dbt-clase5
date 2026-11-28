@@ -1,0 +1,15 @@
+
+target/
+dbt_packages/
+logs/
+.env
+
+# Archivos locales y credenciales
+*.duckdb
+*.duckdb.wal
+.env
+.env.*
+profiles.yml
+dbt-env/
+target/
+logs/
