@@ -101,3 +101,96 @@ Posteriormente, la conexión y la ejecución de los cuatro modelos finalizaron c
 Se implementaron las tres capas de transformación requeridas, utilizando datos reales extraídos mediante Airbyte. El proyecto quedó versionado en GitHub, con sus fuentes configuradas, modelos funcionales y documentación de linaje.
 
 Esta estructura permite continuar con las pruebas de calidad de datos correspondientes a la Clase 6.
+
+---
+
+# Clase 6 - Calidad de datos y testing con dbt
+
+## 10. Objetivo
+
+Implementar controles de calidad de datos mediante pruebas genericas, dbt-expectations y pruebas personalizadas en SQL.
+
+## 11. Dependencias instaladas
+
+- dbt-expectations 0.10.9
+- dbt_date 0.21.0
+
+Las dependencias se encuentran declaradas en packages.yml y package-lock.yml.
+
+Para instalarlas:
+
+    dbt deps
+
+## 12. Pruebas de calidad implementadas
+
+| Tipo de prueba | Exigidas | Implementadas | Aprobadas |
+|---|---:|---:|---:|
+| Tests genericos | 5 | 11 | 11 |
+| dbt-expectations | 3 | 3 | 3 |
+| Singular tests | 2 | 2 | 2 |
+| Total | 10 | 16 | 16 |
+
+### Tests genericos
+
+- unique
+- not_null
+- relationships
+- accepted_values
+
+### Tests de dbt-expectations
+
+- Validacion de estrellas no negativas.
+- Validacion del formato propietario/repositorio.
+- Validacion de cantidad minima de registros.
+
+### Singular tests
+
+- assert_popularity_score.sql
+- assert_popularity_level.sql
+
+## 13. Documentacion de modelos y columnas
+
+| Modelo | Columnas documentadas |
+|---|---:|
+| stg_pokemon | 3 |
+| stg_github | 10 |
+| int_github | 13 |
+| obt_github | 12 |
+| Total | 38 |
+
+La documentacion y los tests genericos se encuentran en models/_quality.yml.
+
+## 14. Validacion integral
+
+Ejecutar:
+
+    dbt deps
+    dbt build
+
+Resultado obtenido:
+
+    PASS=20 WARN=0 ERROR=0 SKIP=0 TOTAL=20
+
+- Modelos ejecutados correctamente: 4.
+- Pruebas aprobadas: 16.
+- Errores: 0.
+- Advertencias: 0.
+- Tiempo de ejecucion: 14,56 segundos.
+
+Evidencia tecnica depurada:
+
+[Evidencia de dbt build](Evidencia_dbt_build_Clase6.json)
+
+## 15. Grafo de linaje actualizado
+
+    dbt docs generate
+    dbt docs serve --port 8085
+
+![DAG Clase 6](DAG_Clase_6_dbt.png)
+
+## 16. Conclusion
+
+Se implementaron controles de calidad sobre los datos provenientes de PokeAPI y GitHub API, superando la cantidad minima de pruebas solicitadas. Los cuatro modelos y las dieciseis pruebas finalizaron correctamente mediante dbt build.
+
+La documentacion de los cuatro modelos y sus 38 columnas facilita la comprension, trazabilidad y mantenimiento del proceso de transformacion de datos.
+

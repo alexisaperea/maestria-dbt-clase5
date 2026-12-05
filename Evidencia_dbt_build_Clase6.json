@@ -1,0 +1,107 @@
+﻿{
+    "dbt_version":  "1.12.7",
+    "generated_at":  "2026-12-05T00:52:04.859046Z",
+    "elapsed_time":  14.561448812484741,
+    "results":  [
+                    {
+                        "unique_id":  "model.mi_proyecto_dbt.stg_github",
+                        "status":  "success",
+                        "execution_time":  2.196326971054077
+                    },
+                    {
+                        "unique_id":  "model.mi_proyecto_dbt.stg_pokemon",
+                        "status":  "success",
+                        "execution_time":  2.1966631412506104
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.not_null_stg_github_repository_full_name.816c9188b4",
+                        "status":  "pass",
+                        "execution_time":  0.6991467475891113
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.not_null_stg_github_repository_id.abd918f7b2",
+                        "status":  "pass",
+                        "execution_time":  0.6976518630981445
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.unique_stg_github_repository_id.e2ce12693e",
+                        "status":  "pass",
+                        "execution_time":  0.6980500221252441
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.not_null_stg_pokemon_pokemon_name.36f54a031e",
+                        "status":  "pass",
+                        "execution_time":  0.7000787258148193
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.not_null_stg_pokemon_record_id.741383e5e8",
+                        "status":  "pass",
+                        "execution_time":  0.5894596576690674
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.unique_stg_pokemon_record_id.ed8fc757e6",
+                        "status":  "pass",
+                        "execution_time":  0.5894689559936523
+                    },
+                    {
+                        "unique_id":  "model.mi_proyecto_dbt.int_github",
+                        "status":  "success",
+                        "execution_time":  2.1233134269714355
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.relationships_int_github_repository_id__repository_id__ref_stg_github_.0b1d2d69bf",
+                        "status":  "pass",
+                        "execution_time":  0.6205329895019531
+                    },
+                    {
+                        "unique_id":  "model.mi_proyecto_dbt.obt_github",
+                        "status":  "success",
+                        "execution_time":  1.9288606643676758
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.assert_popularity_score",
+                        "status":  "pass",
+                        "execution_time":  0.6896860599517822
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.dbt_expectations_expect_column_values_to_be_between_obt_github_stars__0.c826a5e7da",
+                        "status":  "pass",
+                        "execution_time":  0.687669038772583
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.accepted_values_obt_github_popularity_level__High__Medium__Low.557c3c9140",
+                        "status":  "pass",
+                        "execution_time":  0.6945071220397949
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.assert_popularity_level",
+                        "status":  "pass",
+                        "execution_time":  0.694202184677124
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.relationships_obt_github_repository_id__repository_id__ref_int_github_.2f15fcaa21",
+                        "status":  "pass",
+                        "execution_time":  0.7015917301177979
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.dbt_expectations_expect_table_row_count_to_be_between_obt_github_1.6fab56ac54",
+                        "status":  "pass",
+                        "execution_time":  0.705413818359375
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.not_null_obt_github_repository_id.23052edaf3",
+                        "status":  "pass",
+                        "execution_time":  0.7062556743621826
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.dbt_expectations_expect_column_values_to_match_regex_obt_github_repository_full_name___.602c001f6c",
+                        "status":  "pass",
+                        "execution_time":  0.7128376960754395
+                    },
+                    {
+                        "unique_id":  "test.mi_proyecto_dbt.unique_obt_github_repository_id.78171950aa",
+                        "status":  "pass",
+                        "execution_time":  0.49001002311706543
+                    }
+                ]
+}

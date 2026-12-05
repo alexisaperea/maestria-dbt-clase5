@@ -1,0 +1,113 @@
+﻿version: 2
+
+models:
+  - name: stg_pokemon
+    description: Datos normalizados de PokeAPI.
+    columns:
+      - name: record_id
+        description: Identificador del registro de Airbyte.
+        data_tests:
+          - unique
+          - not_null
+      - name: pokemon_name
+        description: Nombre normalizado del Pokemon.
+        data_tests:
+          - not_null
+
+      - name: pokemon_url
+        description: URL del recurso en PokeAPI.
+
+  - name: stg_github
+    description: Datos normalizados de repositorios GitHub.
+    columns:
+      - name: repository_id
+        description: Identificador del repositorio.
+        data_tests:
+          - unique
+          - not_null
+      - name: repository_full_name
+        description: Nombre completo del repositorio.
+        data_tests:
+          - not_null
+
+      - {name: repository_name, description: Nombre del repositorio.}
+      - {name: programming_language, description: Lenguaje de programacion original.}
+      - {name: stars, description: Cantidad de estrellas.}
+      - {name: forks, description: Cantidad de forks.}
+      - {name: open_issues, description: Cantidad de incidencias abiertas.}
+      - {name: owner, description: Informacion del propietario en JSON.}
+      - {name: created_at, description: Fecha de creacion.}
+      - {name: updated_at, description: Fecha de actualizacion.}
+
+  - name: int_github
+    description: Transformacion y calculo de popularidad.
+    columns:
+      - name: repository_id
+        description: Identificador vinculado al staging.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_github')
+                field: repository_id
+      - name: popularity_score
+        description: Suma de estrellas y forks.
+      - name: language_clean
+        description: Lenguaje de programacion normalizado.
+
+      - {name: repository_name, description: Nombre del repositorio.}
+      - {name: repository_full_name, description: Nombre completo del repositorio.}
+      - {name: programming_language, description: Lenguaje original.}
+      - {name: stars, description: Cantidad de estrellas.}
+      - {name: forks, description: Cantidad de forks.}
+      - {name: open_issues, description: Incidencias abiertas.}
+      - {name: owner, description: Datos originales del propietario.}
+      - {name: owner_name, description: Usuario propietario del repositorio.}
+      - {name: created_at, description: Fecha de creacion.}
+      - {name: updated_at, description: Fecha de actualizacion.}
+
+  - name: obt_github
+    description: Tabla analitica final de repositorios.
+    columns:
+      - name: repository_id
+        description: Identificador unico del repositorio.
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_github')
+                field: repository_id
+      - name: popularity_level
+        description: Categoria de popularidad del repositorio.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['High', 'Medium', 'Low']
+      - name: stars
+        description: Cantidad de estrellas del repositorio.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments:
+                min_value: 0
+
+      - name: repository_full_name
+        description: Nombre completo con formato propietario/repositorio.
+        data_tests:
+          - dbt_expectations.expect_column_values_to_match_regex:
+              arguments:
+                regex: '^[^/]+/[^/]+$'
+
+      - {name: repository_name, description: Nombre del repositorio.}
+      - {name: owner_name, description: Usuario propietario.}
+      - {name: language_clean, description: Lenguaje normalizado.}
+      - {name: forks, description: Cantidad de forks.}
+      - {name: open_issues, description: Incidencias abiertas.}
+      - {name: popularity_score, description: Indicador calculado de popularidad.}
+      - {name: created_at, description: Fecha de creacion.}
+      - {name: updated_at, description: Fecha de actualizacion.}
+
+    data_tests:
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+
