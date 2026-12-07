@@ -1,0 +1,32 @@
+{
+  "database": "proyecto_final",
+  "fuentes": 2,
+  "tablas": {
+    "products": 4,
+    "orders": 32313,
+    "order_items": 40025,
+    "order_item_refunds": 1731,
+    "website_sessions": 472871,
+    "website_pageviews": 1188124,
+    "exchange_rates": 779
+  },
+  "registros_origen": 1735847,
+  "modelo_obt": {
+    "ordenes": 32313,
+    "ordenes_unicas": 32313,
+    "ingresos_usd": "1938509.750000000",
+    "costos_usd": "722370.250000000",
+    "margen_usd": "1216139.500000000",
+    "ingresos_pyg": 8722079056,
+    "costos_pyg": 3248634744,
+    "margen_pyg": 5473444312,
+    "desfase_maximo": 3,
+    "conversiones_incompletas": 0,
+    "cotizaciones_futuras": 0,
+    "conversiones_incorrectas": 0
+  },
+  "cotizaciones_incorrectas": 0,
+  "modelos_dbt": 7,
+  "tests_dbt": 31,
+  "estado": "PASS"
+}

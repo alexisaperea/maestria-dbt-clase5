@@ -1,0 +1,9 @@
+proyecto_final:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: md:proyecto_final
+      motherduck_token: '{{ env_var(''DBT_ENV_SECRET_MOTHERDUCK_TOKEN'') }}'
+      schema: main
+      threads: 2

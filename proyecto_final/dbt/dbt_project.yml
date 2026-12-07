@@ -1,0 +1,16 @@
+name: maven_fuzzy_factory
+version: 1.0.0
+config-version: 2
+profile: proyecto_final
+model-paths:
+- models
+test-paths:
+- tests
+models:
+  maven_fuzzy_factory:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table

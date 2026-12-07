@@ -1,0 +1,84 @@
+version: 2
+models:
+- name: stg_sessions
+  columns:
+  - name: website_session_id
+    data_tests:
+    - unique
+    - not_null
+    description: Identificador unico de sesion.
+  - name: created_at
+    description: Fecha y hora de inicio.
+  - name: user_id
+    description: Identificador del usuario.
+  - name: is_repeat_session
+    description: Indica si la sesion es recurrente.
+  - name: utm_source
+    description: Canal de adquisicion.
+  - name: utm_campaign
+    description: Campana de marketing.
+  - name: utm_content
+    description: Contenido publicitario.
+  - name: device_type
+    description: Tipo de dispositivo.
+  - name: http_referer
+    description: Referencia HTTP de origen.
+  - name: session_date
+    description: Fecha de la sesion.
+  - name: session_month
+    description: Mes de la sesion.
+  description: Sesiones web normalizadas y preparadas para analisis.
+- name: stg_orders
+  columns:
+  - name: order_id
+    data_tests:
+    - unique
+    - not_null
+    description: Identificador unico de orden.
+  - name: created_at
+    description: Fecha y hora de compra.
+  - name: website_session_id
+    description: Sesion asociada a la orden.
+  - name: user_id
+    description: Identificador del comprador.
+  - name: primary_product_id
+    description: Producto principal.
+  - name: items_purchased
+    description: Cantidad de articulos comprados.
+  - name: price_usd
+    description: Importe de la orden en USD.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 0
+  - name: cogs_usd
+    description: Costo de los productos en USD.
+  - name: margin_usd
+    description: Ingresos menos costo de productos.
+  - name: order_date
+    description: Fecha de la orden.
+  - name: order_month
+    description: Mes de la orden.
+  description: Ordenes comerciales con ingresos, costos y margen bruto.
+- name: stg_order_items
+  columns:
+  - name: order_item_id
+    data_tests:
+    - unique
+    - not_null
+    description: Identificador unico del articulo.
+  - name: order_id
+    description: Orden asociada.
+  - name: product_id
+    description: Identificador del producto.
+  - name: product_name
+    description: Nombre del producto.
+  - name: is_primary_item
+    description: Indica si es el articulo principal.
+  - name: price_usd
+    description: Precio de venta en USD.
+  - name: cogs_usd
+    description: Costo del articulo en USD.
+  - name: margin_usd
+    description: Margen bruto del articulo.
+  description: Detalle de articulos vendidos enriquecido con productos.

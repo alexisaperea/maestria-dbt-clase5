@@ -1,0 +1,38 @@
+version: 2
+models:
+- name: stg_exchange_rates
+  description: Cotizaciones historicas USD/PYG validadas.
+  data_tests:
+  - dbt_expectations.expect_table_row_count_to_be_between:
+      arguments:
+        min_value: 779
+        max_value: 779
+  columns:
+  - name: rate_date
+    description: Fecha de cotizacion.
+    data_tests:
+    - unique
+    - not_null
+  - name: base_currency
+    description: Moneda de origen.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_values_to_be_in_set:
+        arguments:
+          value_set:
+          - USD
+  - name: quote_currency
+    description: Moneda de destino.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_values_to_be_in_set:
+        arguments:
+          value_set:
+          - PYG
+  - name: rate
+    description: Guaranies equivalentes a un dolar.
+    data_tests:
+    - not_null
+    - dbt_expectations.expect_column_values_to_be_between:
+        arguments:
+          min_value: 1

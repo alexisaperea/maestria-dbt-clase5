@@ -1,0 +1,43 @@
+{
+  "database": "proyecto_final",
+  "job_id": 6,
+  "total": 1735068,
+  "tablas": [
+    {
+      "tabla": "products",
+      "esperado": 4,
+      "actual": 4,
+      "estado": "PASS"
+    },
+    {
+      "tabla": "orders",
+      "esperado": 32313,
+      "actual": 32313,
+      "estado": "PASS"
+    },
+    {
+      "tabla": "order_items",
+      "esperado": 40025,
+      "actual": 40025,
+      "estado": "PASS"
+    },
+    {
+      "tabla": "order_item_refunds",
+      "esperado": 1731,
+      "actual": 1731,
+      "estado": "PASS"
+    },
+    {
+      "tabla": "website_sessions",
+      "esperado": 472871,
+      "actual": 472871,
+      "estado": "PASS"
+    },
+    {
+      "tabla": "website_pageviews",
+      "esperado": 1188124,
+      "actual": 1188124,
+      "estado": "PASS"
+    }
+  ]
+}

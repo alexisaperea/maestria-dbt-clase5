@@ -1,0 +1,18 @@
+{
+  "ordenes": 32313,
+  "ordenes_unicas": 32313,
+  "ingresos_usd": "1938509.750000000",
+  "costos_usd": "722370.250000000",
+  "margen_usd": "1216139.500000000",
+  "ingresos_pyg": 8722079056,
+  "costos_pyg": 3248634744,
+  "margen_pyg": 5473444312,
+  "cotizacion_minima": "3919.310000",
+  "cotizacion_maxima": "4821.280000",
+  "desfase_maximo": 3,
+  "conversiones_incompletas": 0,
+  "cotizaciones_futuras": 0,
+  "conversiones_incorrectas": 0,
+  "reconciliacion_usd": "PASS",
+  "estado": "PASS"
+}

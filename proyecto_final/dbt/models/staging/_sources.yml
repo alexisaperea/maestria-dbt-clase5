@@ -1,0 +1,18 @@
+version: 2
+sources:
+- name: raw
+  database: proyecto_final
+  schema: main
+  tables:
+  - name: website_sessions
+  - name: website_pageviews
+  - name: orders
+  - name: order_items
+  - name: order_item_refunds
+  - name: products
+- name: frankfurter
+  database: proyecto_final
+  schema: main
+  description: Cotizaciones historicas USD/PYG de Frankfurter API
+  tables:
+  - name: exchange_rates

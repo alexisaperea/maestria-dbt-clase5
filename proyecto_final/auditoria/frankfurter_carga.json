@@ -1,0 +1,12 @@
+{
+  "fuente": "Frankfurter API v2",
+  "url": "https://api.frankfurter.dev/v2/rates?base=USD&quotes=PYG&from=2012-03-12&to=2015-03-19",
+  "tabla": "proyecto_final.main.exchange_rates",
+  "registros": 779,
+  "fechas_unicas": 779,
+  "primera_fecha": "2012-03-12",
+  "ultima_fecha": "2015-03-19",
+  "duplicados": 0,
+  "invalidos": 0,
+  "estado": "PASS"
+}

@@ -1,0 +1,100 @@
+{
+  "dashboard_id": 3,
+  "nombre": "Ecommerce - Inteligencia Comercial Multimoneda",
+  "collection_id": 5,
+  "database_id": 3,
+  "visualizaciones": [
+    {
+      "card_id": 45,
+      "nombre": "01 - Ingresos totales USD",
+      "tipo": "scalar",
+      "filas": 1,
+      "primera_fila": [
+        1938509.75
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 46,
+      "nombre": "02 - Ingresos totales PYG",
+      "tipo": "scalar",
+      "filas": 1,
+      "primera_fila": [
+        8722079056
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 47,
+      "nombre": "03 - Margen bruto PYG",
+      "tipo": "scalar",
+      "filas": 1,
+      "primera_fila": [
+        5473444312
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 48,
+      "nombre": "04 - Ingresos mensuales USD",
+      "tipo": "line",
+      "filas": 37,
+      "primera_fila": [
+        "2012-03-01T00:00:00Z",
+        2999.4
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 49,
+      "nombre": "05 - Ingresos mensuales PYG",
+      "tipo": "line",
+      "filas": 37,
+      "primera_fila": [
+        "2012-03-01T00:00:00Z",
+        12930712
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 50,
+      "nombre": "06 - Evolucion historica del dolar",
+      "tipo": "line",
+      "filas": 779,
+      "primera_fila": [
+        "2012-03-12T00:00:00Z",
+        4274.45
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 51,
+      "nombre": "07 - Ingresos por producto PYG",
+      "tipo": "bar",
+      "filas": 4,
+      "primera_fila": [
+        "The Original Mr. Fuzzy",
+        6371024540
+      ],
+      "estado": "PASS"
+    },
+    {
+      "card_id": 52,
+      "nombre": "08 - Rendimiento comercial por canal",
+      "tipo": "table",
+      "filas": 4,
+      "primera_fila": [
+        "gsearch",
+        21333,
+        1276144.89,
+        5737128266,
+        3598299256
+      ],
+      "estado": "PASS"
+    }
+  ],
+  "filtros": 3,
+  "vinculaciones": 22,
+  "url": "http://localhost:3002/dashboard/3",
+  "estado": "PASS"
+}
