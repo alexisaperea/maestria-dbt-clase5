@@ -1,0 +1,92 @@
+version: 2
+models:
+- name: fct_daily_sales
+  columns:
+  - name: date
+    data_tests:
+    - unique
+    - not_null
+    description: Fecha de analisis.
+  - name: total_sessions
+    description: Cantidad diaria de sesiones.
+  - name: total_orders
+    description: Cantidad diaria de ordenes.
+  - name: conversion_rate
+    description: Ordenes sobre sesiones, en porcentaje.
+  - name: revenue
+    description: Ingresos diarios en USD.
+  - name: margin
+    description: Margen bruto diario en USD.
+  description: Indicadores diarios de actividad y ventas.
+  data_tests:
+  - dbt_expectations.expect_table_row_count_to_be_between:
+      arguments:
+        min_value: 1
+- name: fct_channel_performance
+  columns:
+  - name: session_month
+    data_tests:
+    - not_null
+    description: Mes de adquisicion.
+  - name: sessions
+    data_tests:
+    - not_null
+    description: Cantidad de sesiones distintas.
+  - name: utm_source
+    description: Canal de adquisicion.
+  - name: utm_campaign
+    description: Campana de marketing.
+  - name: device_type
+    description: Tipo de dispositivo.
+  - name: orders
+    description: Cantidad de ordenes distintas.
+  - name: conversion_rate
+    description: Tasa de conversion porcentual.
+  - name: revenue
+    description: Ingresos atribuidos al canal.
+  - name: revenue_per_session
+    description: Ingresos medios por sesion.
+  description: Rendimiento mensual por canal, campana y dispositivo.
+- name: obt_orders_enriched
+  columns:
+  - name: order_id
+    data_tests:
+    - unique
+    - not_null
+    description: Identificador unico de orden.
+  - name: created_at
+    description: Fecha y hora de compra.
+  - name: order_date
+    description: Fecha de la orden.
+  - name: order_month
+    description: Mes de la orden.
+  - name: user_id
+    description: Identificador del comprador.
+  - name: items_purchased
+    description: Cantidad de articulos comprados.
+  - name: price_usd
+    description: Ingresos por orden en USD.
+  - name: cogs_usd
+    description: Costo de productos en USD.
+  - name: margin_usd
+    description: Margen bruto de la orden.
+  - name: utm_source
+    description: Canal de adquisicion.
+  - name: utm_campaign
+    description: Campana de marketing.
+  - name: device_type
+    description: Tipo de dispositivo.
+  - name: is_repeat_session
+    description: Indicador de sesion recurrente.
+  - name: primary_product_name
+    description: Nombre del producto principal.
+  - name: order_tier
+    description: Categoria comercial segun importe.
+    data_tests:
+    - dbt_expectations.expect_column_values_to_be_in_set:
+        arguments:
+          value_set:
+          - High Value
+          - Medium Value
+          - Low Value
+  description: Ordenes enriquecidas con informacion comercial y de marketing.

@@ -1,0 +1,9 @@
+clase7:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "md:airbyte_curso"
+      motherduck_token: "{{ env_var('DBT_ENV_SECRET_MOTHERDUCK_TOKEN') }}"
+      schema: main
+      threads: 2
